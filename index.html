@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- 파비콘은 data URI로 심는다. 별도 파일이 없으니 404가 나지 않고,
+         절대경로가 아니라 APK(file://)에서도 그대로 뜬다.
+         브랜드 아이콘이 생기면 이 한 줄만 교체한다. -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1a30'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%234da6e8' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%234da6e8'/%3E%3C/svg%3E"
+    />
+    <!-- viewport-fit=cover: 노치 단말에서 safe-area-inset이 실제 값을 갖게 한다. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a1a30" />
+    <title>일산진공</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

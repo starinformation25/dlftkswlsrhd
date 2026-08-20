@@ -1,0 +1,727 @@
+{
+  "brand": {
+    "name": "일산진공"
+  },
+  "tabs": [
+    {
+      "id": "home",
+      "label": "홈",
+      "icon": "home",
+      "to": "home"
+    },
+    {
+      "id": "prod",
+      "label": "생산",
+      "icon": "factory",
+      "to": "production"
+    },
+    {
+      "id": "quality",
+      "label": "품질",
+      "icon": "shield",
+      "to": "quality"
+    },
+    {
+      "id": "clients",
+      "label": "거래처",
+      "icon": "users",
+      "to": "clients"
+    },
+    {
+      "id": "more",
+      "label": "더보기",
+      "icon": "menu"
+    }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "header": "brand",
+      "title": "홈",
+      "tab": "home",
+      "bell": 3,
+      "blocks": [
+        {
+          "type": "hero",
+          "greeting": "안녕하세요,",
+          "title": "김현균 대표님!",
+          "desc": [
+            "오늘도 안전하고 정밀한",
+            "진공 제조 현장을 응원합니다."
+          ],
+          "image": "img/hero.png"
+        },
+        {
+          "type": "statGrid",
+          "title": "실시간 현황",
+          "more": "새로고침",
+          "cols": 2,
+          "items": [
+            {
+              "label": "생산 진행",
+              "value": 12,
+              "unit": "건",
+              "icon": "trend",
+              "tone": "sky",
+              "to": "production"
+            },
+            {
+              "label": "품질 검사",
+              "value": 8,
+              "unit": "건",
+              "icon": "search",
+              "tone": "sky",
+              "to": "quality"
+            },
+            {
+              "label": "납품 예정",
+              "value": 7,
+              "unit": "건",
+              "icon": "truck",
+              "tone": "sky"
+            },
+            {
+              "label": "품질 이상 알림",
+              "value": 3,
+              "unit": "건",
+              "icon": "warn",
+              "tone": "sky",
+              "to": "quality"
+            },
+            {
+              "label": "이번 달 매출",
+              "value": "12,450,000",
+              "unit": "원",
+              "icon": "won",
+              "tone": "sky"
+            },
+            {
+              "label": "월간 보고서",
+              "value": 5,
+              "unit": "건",
+              "icon": "doc",
+              "tone": "sky"
+            }
+          ]
+        },
+        {
+          "type": "listRows",
+          "title": "최근 알림",
+          "more": "더보기",
+          "items": [
+            {
+              "icon": "dot",
+              "tone": "green",
+              "title": "생산 완료",
+              "desc": "진공 챔버 VCH-3000 생산이 완료되었습니다.",
+              "meta": "10분 전"
+            },
+            {
+              "icon": "dot",
+              "tone": "amber",
+              "title": "품질 검사",
+              "desc": "제품 VLV-1500 품질 검사를 진행해주세요.",
+              "meta": "30분 전"
+            },
+            {
+              "icon": "dot",
+              "tone": "violet",
+              "title": "납품 일정",
+              "desc": "(주)테크윈 납품이 1일 후 예정되어 있습니다.",
+              "meta": "1시간 전"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "header": "back",
+      "title": "생산 관리",
+      "tab": "prod",
+      "blocks": [
+        {
+          "type": "segmentTabs",
+          "items": [
+            "전체",
+            "진행 중",
+            "대기",
+            "완료"
+          ]
+        },
+        {
+          "type": "listRows",
+          "items": [
+            {
+              "image": "img/chamber.png",
+              "title": "진공 챔버",
+              "model": "VCH-3000",
+              "desc": "진행률 65% · 2026.08.26 완료 예정",
+              "tag": "진행 중",
+              "tagTone": "sky"
+            },
+            {
+              "image": "img/valve.png",
+              "title": "진공 밸브",
+              "model": "VLV-1500",
+              "desc": "진행률 40% · 2026.08.30 완료 예정",
+              "tag": "진행 중",
+              "tagTone": "sky"
+            },
+            {
+              "image": "img/pump.png",
+              "title": "진공 펌프",
+              "model": "VP-2000",
+              "desc": "대기 중 · 2026.09.02 시작 예정",
+              "tag": "대기",
+              "tagTone": "gray"
+            },
+            {
+              "image": "img/gauge.png",
+              "title": "게이지 컨트롤러",
+              "model": "GC-100",
+              "desc": "완료 · 2026.08.12",
+              "tag": "완료",
+              "tagTone": "green"
+            },
+            {
+              "image": "img/flange.png",
+              "title": "플랜지 피팅",
+              "model": "FT-250",
+              "desc": "완료 · 2026.08.05",
+              "tag": "완료",
+              "tagTone": "green"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "header": "back",
+      "title": "품질 관리",
+      "tab": "quality",
+      "blocks": [
+        {
+          "type": "segmentTabs",
+          "items": [
+            "검사 현황",
+            "이상 관리",
+            "기준 관리"
+          ]
+        },
+        {
+          "type": "gauge",
+          "title": "품질 검사 현황",
+          "value": 82,
+          "max": 100,
+          "unit": "%",
+          "legend": [
+            {
+              "label": "합격",
+              "value": "82건",
+              "color": "navy"
+            },
+            {
+              "label": "조건부",
+              "value": "15건",
+              "color": "sky"
+            },
+            {
+              "label": "재검사",
+              "value": "10건",
+              "color": "gray"
+            },
+            {
+              "label": "불합격",
+              "value": "5건",
+              "color": "rose"
+            }
+          ]
+        },
+        {
+          "type": "statGrid",
+          "title": "검사 요약",
+          "cols": 4,
+          "items": [
+            {
+              "label": "검사 총량",
+              "value": 112,
+              "unit": "건"
+            },
+            {
+              "label": "합격",
+              "value": 92,
+              "unit": "건"
+            },
+            {
+              "label": "조건부",
+              "value": 15,
+              "unit": "건"
+            },
+            {
+              "label": "불합격",
+              "value": 5,
+              "unit": "건"
+            }
+          ]
+        },
+        {
+          "type": "lineChart",
+          "label": "일별 검사 추이",
+          "note": "(단위: 건)",
+          "points": [
+            3,
+            3,
+            7,
+            8,
+            13,
+            19,
+            26
+          ],
+          "labels": [
+            "8/13",
+            "8/14",
+            "8/15",
+            "8/16",
+            "8/17",
+            "8/18",
+            "8/19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clients",
+      "header": "back",
+      "title": "거래처 관리",
+      "tab": "clients",
+      "blocks": [
+        {
+          "type": "segmentTabs",
+          "items": [
+            "거래처 목록",
+            "미수 관리"
+          ],
+          "panels": [
+            [
+              {
+                "type": "listRows",
+                "title": "고객관리 자동화",
+                "items": [
+                  {
+                    "icon": "mail",
+                    "tone": "sky",
+                    "title": "납품 일정 자동 안내",
+                    "desc": "납품 1일 전 거래처에 안내 문자를 자동 발송합니다",
+                    "toggle": true,
+                    "on": true
+                  },
+                  {
+                    "icon": "won",
+                    "tone": "amber",
+                    "title": "미수금 자동 알림",
+                    "desc": "결제 기한이 지나면 자동으로 안내를 보냅니다",
+                    "toggle": true,
+                    "on": true
+                  },
+                  {
+                    "icon": "calendar",
+                    "tone": "violet",
+                    "title": "휴면 거래처 리마인드",
+                    "desc": "30일 이상 거래가 없는 거래처를 알려드립니다",
+                    "toggle": true,
+                    "on": false
+                  }
+                ]
+              },
+              {
+                "type": "listRows",
+                "title": "거래처 목록",
+                "items": [
+                  {
+                    "image": "img/client1.png",
+                    "round": true,
+                    "title": "(주)테크윈",
+                    "desc": [
+                      "AI 신뢰도 ★★★★★",
+                      "최근 거래  2026.08.18"
+                    ],
+                    "to": "client-detail"
+                  },
+                  {
+                    "image": "img/client2.png",
+                    "round": true,
+                    "title": "(주)하이진공",
+                    "desc": [
+                      "AI 신뢰도 ★★★★☆",
+                      "최근 거래  2026.08.15"
+                    ]
+                  },
+                  {
+                    "image": "img/client3.png",
+                    "round": true,
+                    "title": "에이스진공(주)",
+                    "desc": [
+                      "AI 신뢰도 ★★★★☆",
+                      "최근 거래  2026.08.12"
+                    ]
+                  },
+                  {
+                    "image": "img/client4.png",
+                    "round": true,
+                    "title": "유니테크(주)",
+                    "desc": [
+                      "AI 신뢰도 ★★★★☆",
+                      "최근 거래  2026.08.08"
+                    ]
+                  },
+                  {
+                    "image": "img/client5.png",
+                    "round": true,
+                    "title": "제이피 진공",
+                    "desc": [
+                      "AI 신뢰도 ★★★☆☆",
+                      "최근 거래  2026.07.30"
+                    ]
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "type": "statGrid",
+                "title": "미수 현황",
+                "cols": 2,
+                "items": [
+                  {
+                    "label": "미수금 총액",
+                    "value": "3,450,000",
+                    "unit": "원",
+                    "icon": "won",
+                    "tone": "amber",
+                    "fresh": true
+                  },
+                  {
+                    "label": "미수 거래처",
+                    "value": 2,
+                    "unit": "곳",
+                    "icon": "users",
+                    "tone": "rose"
+                  }
+                ]
+              },
+              {
+                "type": "listRows",
+                "title": "미수 내역",
+                "items": [
+                  {
+                    "image": "img/client2.png",
+                    "round": true,
+                    "title": "(주)하이진공",
+                    "desc": [
+                      "미수금 2,200,000원",
+                      "결제 기한  2026.08.25"
+                    ],
+                    "tag": "기한 임박",
+                    "tagTone": "amber"
+                  },
+                  {
+                    "image": "img/client5.png",
+                    "round": true,
+                    "title": "제이피 진공",
+                    "desc": [
+                      "미수금 1,250,000원",
+                      "결제 기한  2026.08.12 경과"
+                    ],
+                    "tag": "기한 경과",
+                    "tagTone": "rose"
+                  }
+                ]
+              },
+              {
+                "type": "noteCard",
+                "name": "미수금 자동 알림 작동 중",
+                "desc": "결제 기한이 지난 거래처에는 안내 문자가 자동 발송됩니다. 08.13 제이피 진공에 1차 안내를 보냈습니다."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client-detail",
+      "header": "back",
+      "title": "(주)테크윈",
+      "tab": "clients",
+      "blocks": [
+        {
+          "type": "keyValue",
+          "title": "거래처 정보",
+          "rows": [
+            [
+              "대표 품목",
+              "진공 챔버"
+            ],
+            [
+              "누적 거래",
+              "12건"
+            ],
+            [
+              "최근 거래",
+              "2026.08.18"
+            ]
+          ]
+        },
+        {
+          "type": "listRows",
+          "title": "거래·납부 내역",
+          "items": [
+            {
+              "icon": "box",
+              "tone": "sky",
+              "title": "진공 챔버 VCH-3000",
+              "desc": "2026.08.18 · 12,000,000원",
+              "tag": "납부 완료",
+              "tagTone": "green"
+            },
+            {
+              "icon": "box",
+              "tone": "sky",
+              "title": "진공 밸브 VLV-1500",
+              "desc": "2026.08.02 · 4,800,000원",
+              "tag": "납부 완료",
+              "tagTone": "green"
+            },
+            {
+              "icon": "box",
+              "tone": "sky",
+              "title": "게이지 컨트롤러 GC-100",
+              "desc": "2026.07.21 · 2,300,000원",
+              "tag": "납부 완료",
+              "tagTone": "green"
+            },
+            {
+              "icon": "box",
+              "tone": "sky",
+              "title": "플랜지 피팅 FT-250",
+              "desc": "2026.07.06 · 1,900,000원",
+              "tag": "납부 완료",
+              "tagTone": "green"
+            },
+            {
+              "icon": "box",
+              "tone": "sky",
+              "title": "진공 펌프 VP-2000",
+              "desc": "2026.06.24 · 8,600,000원",
+              "tag": "납부 완료",
+              "tagTone": "green"
+            }
+          ],
+          "more": "전체 보기",
+          "moreTo": "client-history"
+        },
+        {
+          "type": "text",
+          "body": [
+            "거래 목록과 대금 납부 이력을 바탕으로 이 거래처의 신뢰도를 AI가 분석해 드립니다."
+          ]
+        },
+        {
+          "type": "cta",
+          "label": "AI 신뢰도 분석하기",
+          "icon": "sparkle",
+          "variant": "primary",
+          "to": "client-analysis"
+        }
+      ]
+    },
+    {
+      "id": "client-analysis",
+      "header": "back",
+      "title": "AI 신뢰도 분석",
+      "tab": "clients",
+      "blocks": [
+        {
+          "type": "loader",
+          "steps": [
+            "대금 납부 준수를 분석합니다.",
+            "거래 지속성을 분석합니다.",
+            "주문 규모를 분석합니다.",
+            "클레임 관리를 분석합니다."
+          ],
+          "stepMs": 900,
+          "blocks": [
+            {
+              "type": "gauge",
+              "title": "(주)테크윈 종합 신뢰도",
+              "value": 4.8,
+              "max": 5,
+              "caption": "신뢰도 매우 높음 ★★★★★",
+              "sub": "최근 12개월 거래 목록과 대금 납부 이력을 AI가 분석한 결과입니다."
+            },
+            {
+              "type": "meterRows",
+              "title": "AI 분석 항목",
+              "bar": true,
+              "items": [
+                {
+                  "icon": "card",
+                  "tone": "sky",
+                  "label": "대금 납부 준수",
+                  "pct": 98,
+                  "tag": "우수",
+                  "tagTone": "green"
+                },
+                {
+                  "icon": "calendar",
+                  "tone": "violet",
+                  "label": "거래 지속성",
+                  "pct": 92,
+                  "tag": "우수",
+                  "tagTone": "green"
+                },
+                {
+                  "icon": "box",
+                  "tone": "amber",
+                  "label": "주문 규모",
+                  "pct": 85,
+                  "tag": "양호",
+                  "tagTone": "sky"
+                },
+                {
+                  "icon": "checkCircle",
+                  "tone": "green",
+                  "label": "클레임 관리",
+                  "pct": 96,
+                  "tag": "우수",
+                  "tagTone": "green"
+                }
+              ]
+            },
+            {
+              "type": "noteCard",
+              "name": "AI 분석 요약",
+              "desc": "거래 목록과 대금 납부 이력을 종합 분석한 결과, 기한 내 납부율 98%로 최고 등급의 신뢰도입니다.",
+              "tags": [
+                "#기한 내 납부 98%",
+                "#최근 12개월 거래 12건",
+                "#클레임 0건"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client-history",
+      "header": "back",
+      "title": "거래·납부 내역",
+      "tab": "clients",
+      "blocks": [
+        {
+          "type": "listRows",
+          "title": "전체 내역 (12건)",
+          "items": [
+            {
+              "icon": "box",
+              "tone": "sky",
+              "title": "진공 챔버 VCH-3000",
+              "desc": "2026.08.18 · 12,000,000원",
+              "tag": "납부 완료",
+              "tagTone": "green"
+            },
+            {
+              "icon": "box",
+              "tone": "sky",
+              "title": "진공 밸브 VLV-1500",
+              "desc": "2026.08.02 · 4,800,000원",
+              "tag": "납부 완료",
+              "tagTone": "green"
+            },
+            {
+              "icon": "box",
+              "tone": "sky",
+              "title": "게이지 컨트롤러 GC-100",
+              "desc": "2026.07.21 · 2,300,000원",
+              "tag": "납부 완료",
+              "tagTone": "green"
+            },
+            {
+              "icon": "box",
+              "tone": "sky",
+              "title": "플랜지 피팅 FT-250",
+              "desc": "2026.07.06 · 1,900,000원",
+              "tag": "납부 완료",
+              "tagTone": "green"
+            },
+            {
+              "icon": "box",
+              "tone": "sky",
+              "title": "진공 펌프 VP-2000",
+              "desc": "2026.06.24 · 8,600,000원",
+              "tag": "납부 완료",
+              "tagTone": "green"
+            },
+            {
+              "icon": "box",
+              "tone": "sky",
+              "title": "진공 밸브 VLV-1200",
+              "desc": "2026.06.09 · 3,200,000원",
+              "tag": "납부 완료",
+              "tagTone": "green"
+            },
+            {
+              "icon": "box",
+              "tone": "sky",
+              "title": "게이지 컨트롤러 GC-100",
+              "desc": "2026.05.28 · 2,300,000원",
+              "tag": "납부 완료",
+              "tagTone": "green"
+            },
+            {
+              "icon": "box",
+              "tone": "sky",
+              "title": "진공 챔버 VCH-3000",
+              "desc": "2026.05.11 · 12,000,000원",
+              "tag": "납부 완료",
+              "tagTone": "green"
+            },
+            {
+              "icon": "box",
+              "tone": "sky",
+              "title": "플랜지 피팅 FT-250",
+              "desc": "2026.04.27 · 1,900,000원",
+              "tag": "납부 완료",
+              "tagTone": "green"
+            },
+            {
+              "icon": "box",
+              "tone": "sky",
+              "title": "진공 밸브 VLV-1500",
+              "desc": "2026.04.03 · 4,800,000원",
+              "tag": "납부 완료",
+              "tagTone": "green"
+            },
+            {
+              "icon": "box",
+              "tone": "sky",
+              "title": "진공 펌프 VP-2000",
+              "desc": "2026.03.17 · 8,600,000원",
+              "tag": "납부 완료",
+              "tagTone": "green"
+            },
+            {
+              "icon": "box",
+              "tone": "sky",
+              "title": "게이지 컨트롤러 GC-100",
+              "desc": "2026.02.23 · 2,300,000원",
+              "tag": "납부 완료",
+              "tagTone": "green"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

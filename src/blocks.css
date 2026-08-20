@@ -1,0 +1,1290 @@
+/* ═══════════════════════════════════════════════════
+   블록 스타일 — 앱마다 수정하지 않는다.
+   색은 전부 theme.css의 토큰을 참조하므로, 브랜드 변경은 theme.css만 고치면 된다.
+   base.css 다음에 로드되므로 같은 특이도면 이 파일이 이긴다.
+   ═══════════════════════════════════════════════════ */
+
+/* ── 버튼 ──────────────────────────────────── */
+.btn-primary,
+.btn-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.btn-primary {
+  height: 48px;
+  background: var(--brand-800);
+  color: #fff;
+  font-size: 14.5px;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.btn-primary:active {
+  background: var(--brand-900);
+  transform: scale(0.99);
+}
+
+.btn-ghost {
+  height: 46px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.btn-ghost:active {
+  background: var(--brand-50);
+}
+
+/* ── 1. hero ───────────────────────────────── */
+.hero {
+  position: relative;
+  margin-top: 4px;
+}
+
+.hero-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--radius-lg);
+}
+
+.hero-track::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-slide {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  min-height: 158px;
+  padding: 22px 20px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, var(--brand-900) 0%, var(--brand-700) 58%, var(--brand-600) 100%);
+  color: #fff;
+  overflow: hidden;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 60%;
+}
+
+.hero-greeting {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  opacity: 0.92;
+}
+
+.hero-title {
+  margin: 1px 0 10px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.hero-desc {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hero-art {
+  position: absolute;
+  right: -14px;
+  bottom: -18px;
+  color: rgba(255, 255, 255, 0.16);
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  padding: 11px 0 4px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c9cfc7;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.dot.is-active {
+  width: 16px;
+  border-radius: 3px;
+  background: var(--brand-600);
+}
+
+/* ── 2. statGrid ───────────────────────────── */
+.stat-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 15px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  text-align: left;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.stat-card:active {
+  transform: scale(0.985);
+  box-shadow: 0 2px 10px rgba(35, 66, 48, 0.08);
+}
+
+.stat-card.is-fresh {
+  border-color: var(--brand-500);
+  background: linear-gradient(180deg, var(--brand-50) 0%, #ffffff 60%);
+}
+
+.stat-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--muted);
+  letter-spacing: -0.02em;
+}
+
+/* 지표 카드의 아이콘은 칩이 아니라 선 아이콘이다 — tone의 배경을 지운다. */
+.stat-icon {
+  margin-left: auto;
+  background: none;
+}
+
+.stat-value {
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--text);
+}
+
+.stat-value em {
+  margin-left: 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  font-style: normal;
+  color: var(--text-2);
+}
+
+.stat-caption {
+  font-size: 10.5px;
+  color: #a9b0a9;
+}
+
+/* ── 3. listRows ───────────────────────────── */
+.rows {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  overflow: hidden;
+}
+
+.rows li + li {
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 13px 14px;
+  text-align: left;
+}
+
+.row:active {
+  background: var(--brand-50);
+}
+
+.row-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+}
+
+.row-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.row-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.row-desc {
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-meta {
+  flex: none;
+  font-size: 11.5px;
+  color: #a9b0a9;
+}
+
+.row-chevron {
+  flex: none;
+  color: #bcc2bb;
+  background: none;
+}
+
+/* ── 4. meterRows ──────────────────────────── */
+/* 시안 기준: 항목마다 독립된 카드다(하나의 리스트에 구분선이 아니라). */
+.meters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+
+.meter-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+}
+
+/* 막대가 없으면 라벨이 남는 폭을 먹고, 수치·뱃지가 오른쪽에 붙는다.
+   막대가 있으면 막대가 더 크게 자란다. */
+.meter-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.meter-bar {
+  flex: 2;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--brand-100);
+  overflow: hidden;
+}
+
+.meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--brand-500);
+  transition: width 0.4s ease;
+}
+
+.meter-pct {
+  flex: none;
+  min-width: 38px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.tag {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ── 5. gauge ──────────────────────────────── */
+.gauge-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+
+.gauge {
+  position: relative;
+  flex: none;
+  width: 92px;
+  height: 92px;
+}
+
+.gauge svg {
+  width: 100%;
+  height: 100%;
+}
+
+.gauge-track,
+.gauge-fill {
+  fill: none;
+  stroke-width: 9;
+}
+
+.gauge-track {
+  stroke: var(--brand-100);
+}
+
+.gauge-fill {
+  stroke: var(--brand-500);
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.5s ease;
+}
+
+.gauge-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.gauge-num strong {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--brand-800);
+}
+
+.gauge-num em {
+  margin-top: 3px;
+  font-size: 11px;
+  font-style: normal;
+  color: var(--muted);
+}
+
+.gauge-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.gauge-caption {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.gauge-sub {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ── 6. stepper ────────────────────────────── */
+.stepper {
+  display: flex;
+  align-items: flex-start;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+/* 단계 사이 연결선. 마지막 항목에는 그리지 않는다. */
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: calc(50% + 15px);
+  width: calc(100% - 30px);
+  height: 1.5px;
+  background: var(--line);
+}
+
+.step.is-done::after {
+  background: var(--brand-500);
+}
+
+.step-mark {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #eceee9;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.step.is-done .step-mark {
+  background: var(--brand-500);
+  color: #fff;
+}
+
+.step.is-now .step-mark {
+  background: var(--brand-800);
+  color: #fff;
+}
+
+.step-label {
+  font-size: 10.5px;
+  letter-spacing: -0.03em;
+  color: var(--muted);
+  text-align: center;
+}
+
+.step.is-done .step-label,
+.step.is-now .step-label {
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+/* ── 7. keyValue ───────────────────────────── */
+.kv {
+  margin: 0;
+  padding: 4px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+
+.kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+}
+
+.kv-row + .kv-row {
+  border-top: 1px solid var(--line);
+}
+
+.kv-row dt {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.kv-row dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-align: right;
+}
+
+/* ── 8. mediaCard ──────────────────────────── */
+.media-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.media-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  overflow: hidden;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  height: 116px;
+  object-fit: cover;
+}
+
+/* 실제 사진이 없을 때의 자리표시. 목업에서는 이쪽이 기본이다. */
+.media-ph {
+  background: linear-gradient(135deg, var(--brand-100) 0%, var(--brand-50) 50%, #e8ece7 100%);
+}
+
+.media-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 13px 14px 14px;
+}
+
+.media-body h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.media-body .tag {
+  align-self: flex-start;
+}
+
+.media-meta {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.media-foot {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: #a9b0a9;
+}
+
+.progress {
+  height: 6px;
+  margin-top: 3px;
+  border-radius: 3px;
+  background: var(--brand-100);
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--brand-600);
+  transition: width 0.4s ease;
+}
+
+/* ── 9. segmentTabs ────────────────────────── */
+.segs {
+  display: grid;
+  margin-top: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.seg {
+  padding: 11px 0;
+  font-size: 13.5px;
+  letter-spacing: -0.03em;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.seg.is-active {
+  color: var(--brand-800);
+  font-weight: 700;
+  border-bottom-color: var(--brand-800);
+}
+
+/* ── 10. lineChart ─────────────────────────── */
+.chart-card {
+  padding: 14px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+
+.chart-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.chart-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.chart-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.chart-delta.is-up {
+  color: var(--brand-600);
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: 96px;
+  overflow: visible;
+}
+
+.chart-area {
+  fill: var(--brand-100);
+  opacity: 0.6;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--brand-600);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* preserveAspectRatio="none"로 가로가 늘어나도 선 두께는 유지한다. */
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-dot {
+  fill: var(--card);
+  stroke: var(--brand-600);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-x {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  font-size: 10.5px;
+  color: #a9b0a9;
+}
+
+/* ── 11. iconGrid ──────────────────────────── */
+.icon-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.icon-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 15px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  font-size: 12px;
+  letter-spacing: -0.03em;
+  color: var(--text-2);
+}
+
+.icon-cell:active {
+  background: var(--brand-50);
+}
+
+.icon-chip {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+
+/* ── 12. tipCard ───────────────────────────── */
+.tip-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+
+.tip-body {
+  min-width: 0;
+}
+
+.tip-text {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.tip-sub {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.tip-img {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-sm);
+}
+
+.tip-cta {
+  grid-column: 1 / -1;
+}
+
+/* ── 13. noteCard ──────────────────────────── */
+.note-card {
+  padding: 15px 16px;
+  border: 1px solid var(--brand-500);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, var(--brand-50) 0%, #ffffff 70%);
+}
+
+.note-name {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--brand-800);
+}
+
+.note-desc {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  color: var(--brand-600);
+}
+
+/* ── 15. text ──────────────────────────────── */
+.text-block p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* ── 검수용: 정의되지 않은 블록 ────────────── */
+.block-missing {
+  padding: 14px;
+  border: 1.5px dashed #d8574d;
+  border-radius: var(--radius-md);
+  background: #fbe6e4;
+  color: #a8342a;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* ═══ 일산진공 시안 대응 — 아래는 앞선 규칙을 덮어쓰는 보정층이다 ═══ */
+
+/* ── 홈 화면만 다크 네이비 (brand 헤더는 홈에만 있다) ── */
+.shell:has(> .header) {
+  background: #0a1a30;
+}
+
+.shell:has(> .header) .header {
+  background: #0a1a30;
+}
+
+.shell:has(> .header) .brand {
+  color: #fff;
+}
+
+.shell:has(> .header) .bell {
+  color: #d7e5f5;
+}
+
+.shell:has(> .header) .badge {
+  border-color: #0a1a30;
+}
+
+.shell:has(> .header) .section-head h2 {
+  color: #fff;
+}
+
+.shell:has(> .header) .more {
+  color: #9fb8d4;
+}
+
+/* 홈 히어로 — 시안은 살짝 밝은 네이비 카드 + 우측 설비 사진 */
+.shell:has(> .header) .hero-slide {
+  background: linear-gradient(105deg, #0d2036 0%, #13293f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.hero-img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 46%;
+  object-fit: cover;
+  object-position: center;
+  mask-image: linear-gradient(to right, transparent 0%, #000 22%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%);
+}
+
+/* 홈 지표 카드 — 네이비 카드, 우측 큰 하늘색 아이콘 */
+.shell:has(> .header) .stat-card {
+  position: relative;
+  background: #112a44;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.shell:has(> .header) .stat-label {
+  color: #a8bdd6;
+}
+
+.shell:has(> .header) .stat-value {
+  color: #fff;
+}
+
+.shell:has(> .header) .stat-value em {
+  color: #a8bdd6;
+}
+
+.shell:has(> .header) .stat-icon {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 27px;
+  height: 27px;
+  margin-left: 0;
+  color: #54aef2;
+  background: none;
+}
+
+/* 이번 달 매출(5번째 카드) — 금액이 길어 아이콘과 겹치므로 우측 상단으로 */
+.shell:has(> .header) .stat-card:nth-child(5) .stat-icon {
+  top: 13px;
+  transform: none;
+  width: 22px;
+  height: 22px;
+}
+
+/* 홈 알림 리스트 — 네이비 카드, 아이콘 칩 대신 색 점 */
+.shell:has(> .header) .rows {
+  background: #112a44;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.shell:has(> .header) .rows li + li {
+  border-top-color: rgba(255, 255, 255, 0.07);
+}
+
+.shell:has(> .header) .row {
+  align-items: flex-start;
+  padding: 14px;
+}
+
+.shell:has(> .header) .row-icon {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-top: 5px;
+}
+
+.shell:has(> .header) .row-icon svg {
+  display: none;
+}
+
+.shell:has(> .header) .row-icon.tone-green {
+  background: #3ecf6a;
+}
+
+.shell:has(> .header) .row-icon.tone-amber {
+  background: #f5a623;
+}
+
+.shell:has(> .header) .row-icon.tone-violet {
+  background: #8b6cf0;
+}
+
+.shell:has(> .header) .row-title {
+  color: #fff;
+}
+
+.shell:has(> .header) .row-desc {
+  color: #9fb4cd;
+}
+
+.shell:has(> .header) .row-meta {
+  color: #7e94ad;
+  margin-top: 2px;
+}
+
+.shell:has(> .header) .row:active {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* 홈 탭바 — 다크, 활성 하늘색 (라이트 화면 탭바는 그대로) */
+.shell:has(> .header) .tabbar {
+  background: rgba(9, 22, 40, 0.96);
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.shell:has(> .header) .tab {
+  color: #5c718c;
+}
+
+.shell:has(> .header) .tab.is-active {
+  color: #54aef2;
+}
+
+/* ── 라이트 화면 탭바 비활성 — 시안은 짙은 회청색 ── */
+.tab {
+  color: #55677e;
+}
+
+.tab.is-active {
+  color: var(--brand-700);
+}
+
+/* ── 생산 관리: 사진 썸네일 행 — 각 항목이 독립 카드 ── */
+.rows:has(.row-img) {
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  gap: 12px;
+}
+
+.rows:has(.row-img) li {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  overflow: hidden;
+}
+
+.rows:has(.row-img) li + li {
+  border-top: 1px solid var(--line);
+}
+
+.row-img {
+  flex: none;
+  width: 66px;
+  height: 66px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #f2f5f9;
+}
+
+/* 거래처 로고 — 원형, 시안 크기에 맞춰 축소 */
+.row-img.is-round {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+/* 상태 뱃지·스위치가 붙은 행은 설명을 자르지 않고 줄바꿈한다 */
+.row:has(.tag) .row-desc,
+.row:has(.switch) .row-desc {
+  white-space: normal;
+}
+
+/* 제목 없는 noteCard·lineChart·text는 섹션 래퍼가 없어 위 블록에 붙는다 — 섹션과 같은 간격을 준다 */
+.note-card,
+.chart-card,
+.text-block {
+  margin-top: 18px;
+}
+
+/* AI 분석 로딩 — 스피너 + 단계 체크리스트 */
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  margin-top: 18px;
+  padding: 36px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3.5px solid var(--brand-100);
+  border-top-color: var(--brand-700);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loader-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loader-steps li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  letter-spacing: -0.03em;
+  color: #b6c2d1;
+  transition: color 0.2s ease;
+}
+
+.loader-steps li.is-now {
+  color: var(--brand-800);
+  font-weight: 700;
+}
+
+.loader-steps li.is-done {
+  color: var(--text-2);
+}
+
+.loader-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #edf1f6;
+  color: #fff;
+}
+
+.loader-steps li.is-done .loader-mark {
+  background: var(--tone-green-fg);
+}
+
+.loader-steps li.is-now .loader-mark {
+  background: var(--brand-100);
+}
+
+/* 토글 스위치 (listRows의 toggle 항목 — 고객관리 자동화 ON/OFF) */
+.switch {
+  flex: none;
+  position: relative;
+  width: 42px;
+  height: 25px;
+  border-radius: 13px;
+  background: #d3dce6;
+  transition: background 0.18s ease;
+}
+
+.switch .knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(20, 34, 54, 0.25);
+  transition: left 0.18s ease;
+}
+
+.switch.is-on {
+  background: var(--brand-700);
+}
+
+.switch.is-on .knob {
+  left: 20px;
+}
+
+/* AI 분석 항목 — 라벨 폭을 고정해 막대 시작점을 정렬하고 어중간한 줄바꿈을 막는다 */
+.meter-label {
+  flex: 0 0 90px;
+  font-size: 12.5px;
+  word-break: keep-all;
+}
+
+.meter-bar {
+  flex: 1;
+}
+
+.rows:has(.row-img) .row {
+  padding: 14px;
+  gap: 13px;
+}
+
+.row-model {
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.rows:has(.row-img) .row-desc {
+  margin-top: 1px;
+  font-size: 11.5px;
+  white-space: normal;
+}
+
+/* 상태 뱃지 — 시안은 배경 없는 색 글자 */
+.rows:has(.row-img) .tag {
+  background: transparent;
+  padding: 0;
+  font-size: 12.5px;
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.rows:has(.row-img) .row {
+  align-items: center;
+}
+
+.rows:has(.row-img) .tag.tone-sky {
+  color: var(--brand-700);
+}
+
+.tag.tone-gray {
+  background: #eef1f5;
+  color: #77869a;
+}
+
+.rows:has(.row-img) .tag.tone-gray {
+  background: transparent;
+}
+
+/* ── 품질 관리: 도넛 + 우측 범례 ── */
+.gauge-legend {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.gauge-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.gauge-legend .val {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.legend-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+.legend-dot.c-navy {
+  background: #0b4f8c;
+}
+
+.legend-dot.c-sky {
+  background: #2c87be;
+}
+
+.legend-dot.c-gray {
+  background: #9aa7b5;
+}
+
+.legend-dot.c-rose {
+  background: #d8574d;
+}
+
+/* 도넛 중앙 "82%" 를 한 줄로 */
+.gauge-num {
+  flex-direction: row;
+  align-items: center;
+  gap: 1px;
+}
+
+.gauge-num strong {
+  font-size: 22px;
+}
+
+.gauge-num em {
+  margin-top: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand-800);
+  transform: translateY(2px);
+}
+
+.gauge-fill {
+  stroke: var(--brand-700);
+}
+
+.gauge-track {
+  stroke: #dfe7f0;
+}
+
+/* ── 검사 요약: 4열 소형 카드 ── */
+.stat-grid[style*='repeat(4'] {
+  gap: 8px;
+}
+
+.stat-grid[style*='repeat(4'] .stat-card {
+  padding: 13px 6px;
+  gap: 7px;
+  align-items: center;
+}
+
+.stat-grid[style*='repeat(4'] .stat-label {
+  font-size: 12px;
+}
+
+.stat-grid[style*='repeat(4'] .stat-value {
+  font-size: 20px;
+}
+
+/* ── 추이 카드 우측 단위 표기 ── */
+.chart-note {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+}
+
