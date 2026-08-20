@@ -1,0 +1,14 @@
+{
+  "name": "일산진공",
+  "short_name": "일산진공",
+  "description": "진공 제조 공정 기반 디지털 제조관리 — 생산·품질·고객관리 통합 시스템",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0a1a30",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
